@@ -1,0 +1,46 @@
+# =======================================================
+#  Reports GUI (the 54-slot list of reported players)
+#  Placeholders: <number> <username> <reporter> <reason> <time> <date> <server>
+#  Each reported player shows as their own PLAYER head if they're currently online on
+#  THIS server, or a SKELETON skull if they're offline or online on a different server
+#  elsewhere in the network (no reliable way to fetch their skin in that case).
+# =======================================================
+gui-title: "&8Reports GUI: <number>"
+
+head-name: "&e<username>"
+
+# Lore lines, in order, top to bottom. <server> is the server the report was made on -
+# useful when this same GUI is showing reports shared across a whole network.
+head-lore:
+  - "&8report"
+  - ""
+  - "&fReported by: &b<reporter>"
+  - "&fReason: &b<reason>"
+  - "&fServer: &b<server>"
+  - "&fTime: &b<time> | <date>"
+  - ""
+  - "&bLeft-Click to Teleport"
+  - "&cRight-Click to Delete"
+
+# ---------------------------------------------------
+# Bottom-row navigation/info items (slots 48, 49, 50)
+# Materials can be any valid Bukkit Material name for your server version.
+# Go Back / Next Page are plain white wool, distinguished by name only (no carpets).
+# ---------------------------------------------------
+go-back-material: "WHITE_WOOL"
+go-back-name: "&cGo Back"
+
+info-material: "BEACON"
+info-name: "&bReports GUI"
+# Placeholders: <number> = total report count
+info-lore:
+  - "&8Reports System"
+  - ""
+  - "&fThere are <number> reports"
+  - "&fIt's your job to keep the server safe!"
+  - ""
+  - "&fCreated by Icy"
+
+next-page-material: "WHITE_WOOL"
+next-page-name: "&aNext Page"
+

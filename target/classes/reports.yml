@@ -1,0 +1,12 @@
+# =======================================================
+#  ReportsPlugin data file (YAML storage mode)
+#  This file is auto-managed by the plugin. Entries look like:
+#
+#  id-A1B2C3:
+#    username: Notch
+#    reported: Jeb_
+#    reason: Griefing spawn
+#    time: '14:32:10 & 08/05/2026'
+#    uuid: 069a79f4-44e9-4726-a5be-fca90e38aaf5
+#    server: Survival-1
+# =======================================================

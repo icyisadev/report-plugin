@@ -1,0 +1,18 @@
+# =======================================================
+#  Confirm Deletion GUI (27 slots)
+# =======================================================
+gui-title: "&8Confirm Deletion"
+
+# Both buttons are plain white wool by default, distinguished by name/lore only.
+# Materials can be any valid Bukkit Material name for your server version.
+cancel-slot: 11
+cancel-material: "WHITE_WOOL"
+cancel-name: "&c&lCancel"
+cancel-lore:
+  - "&7Cancels the deletion"
+
+confirm-slot: 15
+confirm-material: "WHITE_WOOL"
+confirm-name: "&a&lConfirm"
+confirm-lore:
+  - "&7Deletes the report"

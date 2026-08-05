@@ -1,0 +1,24 @@
+name: ReportsPlugin
+main: net.icy.reports.ReportsPlugin
+version: "1.0"
+author: Icy
+description: Professional player-reporting plugin with GUI review, HEX chat support, multi-backend storage, and optional Discord integration.
+# api-version intentionally omitted for maximum cross-version load compatibility.
+# Recommended/tested target: 1.20.8+
+
+commands:
+  report:
+    description: Report a player for misbehaviour.
+    usage: /report <player> <reason>
+  reports:
+    description: Open the staff reports GUI.
+    usage: /reports [reload]
+    aliases: [staffreports]
+
+permissions:
+  reports.admin:
+    description: Allows opening/using the staff reports GUI.
+    default: op
+  reports.reload:
+    description: Allows reloading the plugin's configuration files.
+    default: op

@@ -1,0 +1,86 @@
+# =======================================================
+#  ReportsPlugin - coded by Icy
+# =======================================================
+
+# ---------------------------------------------------
+# Network / multi-server setup
+# ---------------------------------------------------
+# A unique name for THIS server. Only used to tag which network node a report came from
+# (shown in the reports GUI lore as <server>) - purely cosmetic, doesn't affect storage.
+server-name: "Server-1"
+
+# When using one of the network-capable storage methods below (mysql, postgresql, mongodb,
+# redis), every server pointed at the same database/instance shares the exact same report
+# data - reporting or deleting on one server is instantly visible to every other server
+# through that shared backend. This interval controls how often each server re-reads the
+# backend in the background so reports/deletions made on OTHER servers show up here too,
+# without needing a restart or manual /reports reload. Ignored entirely when
+# storage-method is "yaml", since a local file can't be shared across a network anyway.
+sync-interval-seconds: 15
+
+# ---------------------------------------------------
+# Discord Integration
+# ---------------------------------------------------
+# If disabled, bot-name/bot-token/guild-id/channel are ignored entirely.
+discord-integration: false
+bot-name: "Reports"
+bot-token: ""
+guild-id: ""
+channel: ""
+
+# ---------------------------------------------------
+# Storage
+# ---------------------------------------------------
+# How the plugin should store data
+#
+# - Possible options:
+#
+#   |  Readable & editable text file - no extra configuration needed, but LOCAL to this
+#   |  server only. Do not use this if you want reports shared across a network of servers.
+#   |=> yaml   (reports.yml)
+#
+#   |  Remote/shared databases - configure connection info in the "data" block below.
+#   |  Use one of these if you're running a network (BungeeCord/Velocity) and want every
+#   |  server sharing the same report data.
+#   |=> mysql
+#   |=> postgresql
+#   |=> mongodb
+#   |=> redis
+#
+# - "yaml" is the default option, and is the right choice for a single standalone server.
+storage-method: yaml
+
+# The following block defines the settings for the remote storage methods (mysql,
+# postgresql, mongodb, redis). You don't need to touch any of this if storage-method is yaml.
+data:
+  # Default ports if not specified as "host:port": MySQL 3306, PostgreSQL 5432,
+  # MongoDB 27017, Redis 6379.
+  address: localhost
+  # Ignored for redis (Redis doesn't have named databases the same way).
+  database: reports
+  # Ignored for redis (Redis auth is password-only, set below).
+  username: root
+  password: ''
+
+# ---------------------------------------------------
+# General settings
+# ---------------------------------------------------
+prefix: "&b&lREPORTS &8| "
+
+# Cooldown (in seconds) between reports a single player can submit.
+report-cooldown-seconds: 300
+
+messages:
+  no-permission: "&cYou don't have permission to use this."
+  player-not-found: "&cThat player is not online."
+  cannot-report-self: "&cYou cannot report yourself."
+  usage-report: "&cUsage: /report <player> <reason>"
+  cooldown: "&cYou must wait &f<time> &cbefore reporting again."
+  report-success: "&aYou reported &f<player> &afor: &f<reason>"
+  report-broadcast: "&e<reporter> &7reported &e<player> &7for: &f<reason>"
+  report-deleted: "&aReport deleted."
+  report-deletion-cancelled: "&7Deletion cancelled."
+  teleporting: "&aTeleporting you to &f<player>&a."
+  reload-success: "&aConfiguration reloaded."
+  console-only: "&cThis command cannot be run from console."
+
